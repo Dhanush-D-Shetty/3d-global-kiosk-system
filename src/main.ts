@@ -158,6 +158,19 @@ document.addEventListener('DOMContentLoaded', () => {
   const zDesc = document.getElementById('z-desc');
   const zoneBtns = document.querySelectorAll('.zone-btn');
 
+  // Collapsible Terminal Drawer Toggle
+  const drawerHeader = document.getElementById('drawer-toggle-header');
+  const drawerGrid = document.getElementById('drawer-grid');
+  const drawerBtn = document.getElementById('drawer-toggle-btn');
+
+  drawerHeader?.addEventListener('click', () => {
+    if (drawerGrid) {
+      drawerGrid.classList.toggle('collapsed');
+      const isCollapsed = drawerGrid.classList.contains('collapsed');
+      if (drawerBtn) drawerBtn.textContent = isCollapsed ? '12 AREAS ▲' : '12 AREAS ▼';
+    }
+  });
+
   const selectTerminalZone = (zoneId: string) => {
     const poi = indoorNav.selectPOI(zoneId);
     if (!poi) return;
@@ -168,7 +181,7 @@ document.addEventListener('DOMContentLoaded', () => {
       else b.classList.remove('active');
     });
 
-    // 2. Make terminal roof disappear for clear interior visibility
+    // 2. Make terminal roof completely disappear for clear 3D interior visibility
     worldScene.airportManager.terminal.setDissolveProgress(1.0);
 
     // 3. Update Zone Inspector Telemetry Card
@@ -179,13 +192,21 @@ document.addEventListener('DOMContentLoaded', () => {
     if (zFloor) zFloor.textContent = poi.floor;
     if (zDesc) zDesc.textContent = poi.description;
 
-    // 4. Smooth camera focus flight to selected 3D zone in terminal
+    // 4. Smooth camera focus flight to selected 3D zone (disable auto-idle to prevent snapback)
+    cam.setAutoIdleEnabled(false);
+    flightManager.trackFlight(null);
+
     const poiWorldPos = worldScene.airportManager.group.localToWorld(poi.position.clone());
     const airportNormal = poiWorldPos.clone().normalize();
-    const camTargetPos = poiWorldPos.clone().add(airportNormal.multiplyScalar(14)).add(new THREE.Vector3(0, 3, 0));
+    const upVec = new THREE.Vector3(0, 1, 0);
+    const sideVec = new THREE.Vector3().crossVectors(airportNormal, upVec).normalize();
+    const elevatedNormal = airportNormal.clone().add(upVec.multiplyScalar(0.25)).add(sideVec.multiplyScalar(0.15)).normalize();
 
-    flightManager.trackFlight(null);
-    cam.transitionTo(camTargetPos, poiWorldPos, { duration: 1.8, fov: 32 });
+    // Position camera at a wide high-angle overview distance (46u height, FOV 48)
+    // so nearby shops, concourses, and wayfinding paths are fully visible!
+    const camTargetPos = poiWorldPos.clone().add(elevatedNormal.multiplyScalar(46));
+
+    cam.transitionTo(camTargetPos, poiWorldPos, { duration: 1.8, fov: 48 });
   };
 
   ix.on(GestureType.TAP, (e) => {
@@ -272,7 +293,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setActiveBtn('btn-terminal');
     flightManager.trackFlight(null);
     const jfkWorldPos = new THREE.Vector3(-19.5, 65.1, -73.4);
-    cam.focusTerminal(jfkWorldPos, 35, 2.0);
+    cam.focusTerminal(jfkWorldPos, 46, 2.0);
     worldScene.airportManager.terminal.setDissolveProgress(1.0); // Make roof disappear
   });
 

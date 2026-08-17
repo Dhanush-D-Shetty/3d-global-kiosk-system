@@ -58,7 +58,18 @@ export class CameraEngine {
   private _idleSpeed = 0.08;
   private _idleInactivityTimeout = 6.0; // seconds
   private _lastInteractionTime = Date.now();
-  private _autoIdleEnabled = true;
+  private _autoIdleEnabled = false; // Disable auto-idle by default so camera stays locked on selected targets
+
+  public setAutoIdleEnabled(enabled: boolean): void {
+    this._autoIdleEnabled = enabled;
+    if (enabled) {
+      this._lastInteractionTime = Date.now();
+    }
+  }
+
+  public get autoIdleEnabled(): boolean {
+    return this._autoIdleEnabled;
+  }
 
   // GSAP Timelines & Tweens Tracking
   private _activeTimeline: gsap.core.Timeline | null = null;

@@ -18,7 +18,7 @@
         height: 100%;
         overflow: hidden;
         background-color: #030712;
-        color: #f9fafb;
+        color: #f8fafc;
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       }
       #app {
@@ -35,151 +35,240 @@
         z-index: 1;
       }
 
-      /* Premium Glassmorphism */
+      /* Premium Modern Ultra-Glassmorphism */
       .glass-panel {
-        background: rgba(15, 23, 42, 0.82);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        border-radius: 18px;
-        box-shadow: 0 20px 30px -5px rgba(0, 0, 0, 0.6), 0 8px 12px -6px rgba(0, 0, 0, 0.4);
-      }
-
-      /* Airport Top Telemetry Bar */
-      .airport-topbar {
-        position: absolute;
-        top: 20px;
-        left: 20px;
-        z-index: 10;
-        display: flex;
-        align-items: center;
-        gap: 20px;
-        padding: 12px 24px;
-        border-radius: 9999px;
-      }
-
-      .topbar-title {
-        font-size: 15px;
-        font-weight: 800;
-        color: #38bdf8;
-        letter-spacing: 1px;
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .topbar-stat {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 12px;
-        color: #94a3b8;
-        border-left: 1px solid rgba(255, 255, 255, 0.12);
-        padding-left: 16px;
-      }
-
-      .topbar-stat span {
-        color: #f1f5f9;
-        font-weight: 600;
-        font-family: monospace;
-      }
-
-      /* Bottom Control Dock */
-      .camera-panel {
-        position: absolute;
-        bottom: 24px;
-        left: 50%;
-        transform: translateX(-50%);
-        z-index: 10;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 10px 18px;
-        border-radius: 9999px;
-      }
-
-      .camera-btn, .hud-btn {
-        background: rgba(255, 255, 255, 0.07);
+        background: rgba(15, 23, 42, 0.75);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
         border: 1px solid rgba(255, 255, 255, 0.12);
-        color: #e2e8f0;
-        padding: 9px 16px;
-        border-radius: 9999px;
-        font-size: 13px;
-        font-weight: 600;
-        cursor: pointer;
-        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-        display: flex;
-        align-items: center;
-        gap: 7px;
-        white-space: nowrap;
+        border-radius: 16px;
+        box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.6);
       }
 
-      .camera-btn:hover, .hud-btn:hover {
-        background: rgba(56, 189, 248, 0.25);
-        border-color: rgba(56, 189, 248, 0.6);
-        color: #38bdf8;
-        transform: translateY(-3px);
-        box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3);
-      }
-
-      .camera-btn.active, .hud-btn.active {
-        background: linear-gradient(135deg, #0284c7, #0369a1);
-        border-color: #38bdf8;
-        color: #ffffff;
-        box-shadow: 0 0 16px rgba(2, 132, 199, 0.6);
-      }
-
-      /* Flight Systems Control HUD (Top Right) */
-      .flight-hud {
+      /* Top Unified Telemetry & Spatial Navigation Header */
+      .top-nav-bar {
         position: absolute;
-        top: 20px;
-        right: 20px;
+        top: 16px;
+        left: 16px;
         z-index: 10;
-        width: 320px;
-        padding: 18px;
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-      }
-
-      .hud-header {
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        padding-bottom: 10px;
+        gap: 16px;
+        padding: 8px 18px;
+        border-radius: 9999px;
       }
 
-      .hud-title {
+      .top-brand {
         font-size: 14px;
         font-weight: 800;
         color: #38bdf8;
+        letter-spacing: 0.5px;
         display: flex;
         align-items: center;
         gap: 8px;
-        letter-spacing: 0.8px;
+      }
+
+      .spatial-stepper {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        border-left: 1px solid rgba(255, 255, 255, 0.12);
+        padding-left: 14px;
+      }
+
+      .stepper-btn {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: #cbd5e1;
+        padding: 5px 10px;
+        border-radius: 9999px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .stepper-btn:hover, .stepper-btn.active {
+        background: #0284c7;
+        border-color: #38bdf8;
+        color: #ffffff;
+        box-shadow: 0 0 10px rgba(2, 132, 199, 0.4);
+      }
+
+      .stepper-arrow {
+        color: #475569;
+        font-size: 10px;
+      }
+
+      /* Collapsible Terminal Interior Zones Panel (Top Left) */
+      .terminal-drawer-panel {
+        position: absolute;
+        top: 70px;
+        left: 16px;
+        z-index: 10;
+        width: 320px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .drawer-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+      }
+
+      .drawer-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: #38bdf8;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .drawer-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        max-height: 400px;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+      }
+
+      .drawer-grid.collapsed {
+        max-height: 0;
+        margin: 0;
+        padding: 0;
+      }
+
+      .zone-btn {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: #cbd5e1;
+        padding: 6px 4px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        text-align: center;
+        transition: all 0.2s ease;
+      }
+
+      .zone-btn:hover, .zone-btn.active {
+        background: rgba(56, 189, 248, 0.22);
+        border-color: #38bdf8;
+        color: #ffffff;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(56, 189, 248, 0.25);
+      }
+
+      /* Selected Zone Inspector Telemetry Card (Bottom Left) */
+      .zone-inspector-card {
+        position: absolute;
+        bottom: 85px;
+        left: 16px;
+        z-index: 10;
+        width: 320px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        border-left: 3px solid #38bdf8;
+      }
+
+      .inspector-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .inspector-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: #f8fafc;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .status-tag {
+        background: #0284c7;
+        color: #ffffff;
+        padding: 2px 8px;
+        border-radius: 9999px;
+        font-size: 10px;
+        font-weight: 700;
+      }
+
+      .telemetry-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+      }
+
+      .telemetry-label {
+        color: #64748b;
+        font-weight: 500;
+      }
+
+      .telemetry-val {
+        color: #e2e8f0;
+        font-weight: 600;
+      }
+
+      /* Right Flight Traffic Panel */
+      .flight-hud {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        z-index: 10;
+        width: 290px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .hud-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: #38bdf8;
+        display: flex;
+        align-items: center;
+        gap: 6px;
       }
 
       .badge {
-        background: rgba(56, 189, 248, 0.18);
+        background: rgba(56, 189, 248, 0.15);
         color: #38bdf8;
-        border: 1px solid rgba(56, 189, 248, 0.35);
-        font-size: 11px;
+        border: 1px solid rgba(56, 189, 248, 0.3);
+        font-size: 10px;
         font-weight: 700;
-        padding: 2px 8px;
-        border-radius: 12px;
+        padding: 2px 6px;
+        border-radius: 10px;
       }
 
       .control-group {
         display: flex;
         flex-direction: column;
-        gap: 6px;
+        gap: 4px;
       }
 
       .control-label {
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 600;
-        color: #94a3b8;
+        color: #64748b;
         display: flex;
         justify-content: space-between;
       }
@@ -190,41 +279,76 @@
         cursor: pointer;
       }
 
-      .button-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 8px;
-      }
-
       .speed-group {
         display: flex;
-        gap: 6px;
+        gap: 4px;
       }
 
       .speed-btn {
         flex: 1;
         background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.08);
         color: #cbd5e1;
-        padding: 6px;
-        border-radius: 6px;
-        font-size: 12px;
+        padding: 4px;
+        border-radius: 4px;
+        font-size: 11px;
         cursor: pointer;
         text-align: center;
-        transition: all 0.2s ease;
       }
 
       .speed-btn:hover, .speed-btn.active {
-        background: rgba(56, 189, 248, 0.25);
+        background: #0284c7;
         border-color: #38bdf8;
         color: #ffffff;
       }
 
-      /* Spatial Stepper Bar (Top Left below topbar) */
-      .spatial-stepper {
+      .button-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+      }
+
+      .hud-btn {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #e2e8f0;
+        padding: 6px 10px;
+        border-radius: 8px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        transition: all 0.2s ease;
+      }
+
+      .hud-btn:hover, .hud-btn.active {
+        background: #0284c7;
+        border-color: #38bdf8;
+        color: #ffffff;
+      }
+
+      /* Flight Aircraft Telemetry Inspector (Top Right under HUD) */
+      .telemetry-panel {
         position: absolute;
-        top: 80px;
-        left: 20px;
+        top: 260px;
+        right: 16px;
+        z-index: 10;
+        width: 290px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      /* Bottom Action Control Dock */
+      .camera-dock {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
         z-index: 10;
         display: flex;
         align-items: center;
@@ -233,11 +357,11 @@
         border-radius: 9999px;
       }
 
-      .stepper-btn {
-        background: rgba(255, 255, 255, 0.06);
+      .camera-btn {
+        background: rgba(255, 255, 255, 0.05);
         border: 1px solid rgba(255, 255, 255, 0.1);
-        color: #cbd5e1;
-        padding: 6px 12px;
+        color: #e2e8f0;
+        padding: 7px 14px;
         border-radius: 9999px;
         font-size: 12px;
         font-weight: 600;
@@ -245,136 +369,15 @@
         transition: all 0.2s ease;
         display: flex;
         align-items: center;
-        gap: 5px;
-      }
-
-      .stepper-btn:hover, .stepper-btn.active {
-        background: #0284c7;
-        border-color: #38bdf8;
-        color: #ffffff;
-        box-shadow: 0 0 12px rgba(2, 132, 199, 0.5);
-      }
-
-      .stepper-arrow {
-        color: #64748b;
-        font-size: 12px;
-        font-weight: bold;
-      }
-
-      /* Terminal Area Selector Drawer (Top Left under Stepper) */
-      .terminal-drawer {
-        position: absolute;
-        top: 135px;
-        left: 20px;
-        z-index: 10;
-        width: 320px;
-        padding: 14px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-      }
-
-      .drawer-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
         gap: 6px;
+        white-space: nowrap;
       }
 
-      .zone-btn {
-        background: rgba(255, 255, 255, 0.06);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        color: #cbd5e1;
-        padding: 7px 4px;
-        border-radius: 8px;
-        font-size: 11px;
-        font-weight: 600;
-        cursor: pointer;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 3px;
-        text-align: center;
-        transition: all 0.2s ease;
-      }
-
-      .zone-btn:hover, .zone-btn.active {
-        background: rgba(56, 189, 248, 0.25);
+      .camera-btn:hover, .camera-btn.active {
+        background: linear-gradient(135deg, #0284c7, #0369a1);
         border-color: #38bdf8;
         color: #ffffff;
-        transform: scale(1.04);
-        box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
-      }
-
-      /* Terminal Zone Inspector Telemetry Card (Bottom Left above dock) */
-      .zone-inspector {
-        position: absolute;
-        bottom: 85px;
-        left: 20px;
-        z-index: 10;
-        width: 320px;
-        padding: 16px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        border: 1px solid rgba(56, 189, 248, 0.4);
-        box-shadow: 0 0 20px rgba(2, 132, 199, 0.4);
-      }
-
-      /* Flight Telemetry Inspector */
-      .telemetry-panel {
-        position: absolute;
-        top: 360px;
-        left: 20px;
-        z-index: 10;
-        width: 310px;
-        padding: 16px;
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
-      }
-
-      .telemetry-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        font-size: 13px;
-      }
-
-      .telemetry-label {
-        color: #94a3b8;
-        font-weight: 500;
-      }
-
-      .telemetry-val {
-        color: #f1f5f9;
-        font-weight: 600;
-        font-family: monospace;
-      }
-
-      .phase-tag {
-        background: #0284c7;
-        color: #ffffff;
-        padding: 3px 10px;
-        border-radius: 9999px;
-        font-size: 11px;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-      }
-
-      .progress-bar-bg {
-        width: 100%;
-        height: 6px;
-        background: rgba(255, 255, 255, 0.1);
-        border-radius: 3px;
-        overflow: hidden;
-      }
-
-      .progress-bar-fill {
-        height: 100%;
-        width: 0%;
-        background: linear-gradient(90deg, #0284c7, #38bdf8);
-        transition: width 0.2s linear;
+        box-shadow: 0 0 14px rgba(2, 132, 199, 0.5);
       }
     </style>
   </head>
@@ -382,36 +385,30 @@
     <div id="app">
       <div id="canvas-container"></div>
 
-      <!-- Top Airport Status Banner -->
-      <div class="glass-panel airport-topbar">
-        <div class="topbar-title">🛫 SKYPORT DIGITAL TWIN</div>
-        <div class="topbar-stat">RUNWAYS: <span>09L / 27R</span></div>
-        <div class="topbar-stat">WIND: <span>240° / 12kt</span></div>
-        <div class="topbar-stat">ATC FREQ: <span>118.5 MHz</span></div>
-        <div class="topbar-stat">STATUS: <span style="color: #22c55e;">CAT III ONLINE</span></div>
-      </div>
-
-      <!-- Spatial Transition Stepper Bar -->
-      <div class="glass-panel spatial-stepper" id="spatial-stepper">
-        <button class="stepper-btn active" data-level="WORLD" id="step-world">🌍 World</button>
-        <div class="stepper-arrow">➔</div>
-        <button class="stepper-btn" data-level="COUNTRY" id="step-country">🇺🇸 Country</button>
-        <div class="stepper-arrow">➔</div>
-        <button class="stepper-btn" data-level="AIRPORT" id="step-airport">🛫 Airport</button>
-        <div class="stepper-arrow">➔</div>
-        <button class="stepper-btn" data-level="TERMINAL" id="step-terminal">🏢 Terminal</button>
-        <div class="stepper-arrow">➔</div>
-        <button class="stepper-btn" data-level="INDOOR_NAVIGATION" id="step-indoor">🧭 Indoor Nav</button>
-        <button class="stepper-btn" id="btn-auto-tour" style="margin-left: 8px; background: rgba(56, 189, 248, 0.2); border-color: #38bdf8; color: #38bdf8;">▶️ Auto 5-Stage Morph</button>
-      </div>
-
-      <!-- Terminal Selectable 12 Zones Drawer -->
-      <div class="glass-panel terminal-drawer" id="terminal-drawer">
-        <div class="hud-header">
-          <div class="hud-title">🏢 TERMINAL INTERIOR ZONES</div>
-          <div class="badge">12 AREAS</div>
+      <!-- Top Unified Navigation Header -->
+      <div class="glass-panel top-nav-bar">
+        <div class="top-brand">🛫 SKYPORT DIGITAL TWIN</div>
+        <div class="spatial-stepper" id="spatial-stepper">
+          <button class="stepper-btn active" data-level="WORLD" id="step-world">🌍 World</button>
+          <div class="stepper-arrow">➔</div>
+          <button class="stepper-btn" data-level="COUNTRY" id="step-country">🇺🇸 Country</button>
+          <div class="stepper-arrow">➔</div>
+          <button class="stepper-btn" data-level="AIRPORT" id="step-airport">🛫 Airport</button>
+          <div class="stepper-arrow">➔</div>
+          <button class="stepper-btn" data-level="TERMINAL" id="step-terminal">🏢 Terminal</button>
+          <div class="stepper-arrow">➔</div>
+          <button class="stepper-btn" data-level="INDOOR_NAVIGATION" id="step-indoor">🧭 Indoor Nav</button>
+          <button class="stepper-btn" id="btn-auto-tour" style="margin-left: 6px; background: rgba(56, 189, 248, 0.18); border-color: #38bdf8; color: #38bdf8;">▶️ Auto Morph</button>
         </div>
-        <div class="drawer-grid">
+      </div>
+
+      <!-- Collapsible Terminal Interior Zones Panel -->
+      <div class="glass-panel terminal-drawer-panel" id="terminal-drawer-panel">
+        <div class="drawer-header" id="drawer-toggle-header">
+          <div class="drawer-title">🏢 TERMINAL INTERIOR ZONES</div>
+          <div class="badge" id="drawer-toggle-btn">12 AREAS ▼</div>
+        </div>
+        <div class="drawer-grid" id="drawer-grid">
           <button class="zone-btn" data-zone="poi_restaurants"><span>🍔</span><span>Dining</span></button>
           <button class="zone-btn" data-zone="poi_lounges"><span>🍷</span><span>Lounges</span></button>
           <button class="zone-btn" data-zone="poi_shops"><span>🛍️</span><span>Shops</span></button>
@@ -427,11 +424,11 @@
         </div>
       </div>
 
-      <!-- Zone Inspector Detail Telemetry Card -->
-      <div class="glass-panel zone-inspector" id="zone-inspector">
-        <div class="hud-header">
-          <div class="hud-title" id="z-name">🍔 Runway Gourmet Bistro</div>
-          <div class="phase-tag" id="z-status">OPEN 24/7</div>
+      <!-- Selected Zone Inspector Telemetry Card -->
+      <div class="glass-panel zone-inspector-card" id="zone-inspector" style="display: none;">
+        <div class="inspector-header">
+          <div class="inspector-title" id="z-name">🍔 Runway Gourmet Bistro</div>
+          <div class="status-tag" id="z-status">OPEN 24/7</div>
         </div>
 
         <div class="telemetry-row">
@@ -444,16 +441,16 @@
           <span class="telemetry-val" id="z-floor">Level 2 Airside</span>
         </div>
 
-        <div style="font-size: 12px; color: #cbd5e1; line-height: 1.4;" id="z-desc">
+        <div style="font-size: 11px; color: #94a3b8; line-height: 1.4;" id="z-desc">
           International dining, fresh artisan coffee, and panoramic runway views.
         </div>
 
-        <button class="hud-btn active" id="btn-guide-zone" style="justify-content: center; margin-top: 4px;">🧭 Wayfinding Holographic Guide</button>
+        <button class="hud-btn active" id="btn-guide-zone" style="margin-top: 2px;">🧭 Holographic Guide Path</button>
       </div>
 
-      <!-- Flight Systems Control HUD -->
+      <!-- Flight Systems Control HUD (Top Right) -->
       <div class="glass-panel flight-hud">
-        <div class="hud-header">
+        <div class="drawer-header">
           <div class="hud-title">✈️ GLOBAL FLIGHT TRAFFIC</div>
           <div class="badge" id="count-badge">350 PLANES</div>
         </div>
@@ -484,11 +481,11 @@
         </div>
       </div>
 
-      <!-- Telemetry Overlay -->
+      <!-- Aircraft Telemetry Overlay (Top Right under HUD) -->
       <div class="glass-panel telemetry-panel" id="telemetry-panel" style="display: none;">
-        <div class="hud-header">
-          <div class="hud-title" id="t-flight-no">✈️ BA-249</div>
-          <div class="phase-tag" id="t-phase">CRUISE</div>
+        <div class="inspector-header">
+          <div class="inspector-title" id="t-flight-no">✈️ BA-249</div>
+          <div class="status-tag" id="t-phase">CRUISE</div>
         </div>
 
         <div class="telemetry-row">
@@ -510,20 +507,10 @@
           <span class="telemetry-label">AIRSPEED</span>
           <span class="telemetry-val" id="t-speed">485 knots</span>
         </div>
-
-        <div class="control-group" style="margin-top: 4px;">
-          <div class="control-label">
-            <span>ROUTE PROGRESS</span>
-            <span id="t-progress-pct">45%</span>
-          </div>
-          <div class="progress-bar-bg">
-            <div class="progress-bar-fill" id="t-progress-bar"></div>
-          </div>
-        </div>
       </div>
 
-      <!-- Action Controls Bar -->
-      <div class="glass-panel camera-panel" id="camera-controls">
+      <!-- Bottom Action Dock -->
+      <div class="glass-panel camera-dock" id="camera-controls">
         <button class="camera-btn active" id="btn-rise-airport">🌱 Rise Airport</button>
         <button class="camera-btn" id="btn-airport-jfk">🛫 Airport Overview</button>
         <button class="camera-btn" id="btn-terminal">🏢 Terminal X-Ray</button>

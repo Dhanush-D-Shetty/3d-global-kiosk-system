@@ -72,20 +72,20 @@ export class SpatialTransitionManager {
       label: 'Terminal 1 Concourse',
       code: 'T1',
       flag: '🏢',
-      camPos: SpatialTransitionManager.JFK_WORLD_POS.clone().add(SpatialTransitionManager.JFK_WORLD_POS.clone().normalize().multiplyScalar(22)).add(new THREE.Vector3(5, 8, 5)),
+      camPos: SpatialTransitionManager.JFK_WORLD_POS.clone().add(SpatialTransitionManager.JFK_WORLD_POS.clone().normalize().multiplyScalar(46)),
       targetPos: SpatialTransitionManager.JFK_WORLD_POS.clone().add(new THREE.Vector3(5, 2, 0)),
-      fov: 36,
-      roofDissolve: 0.8
+      fov: 48,
+      roofDissolve: 1.0
     },
     [SpatialLevel.INDOOR_NAVIGATION]: {
       level: SpatialLevel.INDOOR_NAVIGATION,
       label: 'Gate B14 Wayfinding',
       code: 'GATE_B14',
       flag: '🧭',
-      camPos: SpatialTransitionManager.JFK_WORLD_POS.clone().add(SpatialTransitionManager.JFK_WORLD_POS.clone().normalize().multiplyScalar(8)).add(new THREE.Vector3(2, 3, 2)),
+      camPos: SpatialTransitionManager.JFK_WORLD_POS.clone().add(SpatialTransitionManager.JFK_WORLD_POS.clone().normalize().multiplyScalar(46)),
       targetPos: SpatialTransitionManager.JFK_WORLD_POS.clone().add(new THREE.Vector3(1, 1, -2)),
-      fov: 30,
-      roofDissolve: 0.95
+      fov: 48,
+      roofDissolve: 1.0
     }
   };
 
@@ -115,7 +115,7 @@ export class SpatialTransitionManager {
       const terminalWorldPos = this._airportManager.group.localToWorld(terminalLocalPos.clone());
       const airportNormal = terminalWorldPos.clone().normalize();
 
-      const camPos = terminalWorldPos.clone().add(airportNormal.multiplyScalar(22)).add(new THREE.Vector3(0, 4, 0));
+      const camPos = terminalWorldPos.clone().add(airportNormal.multiplyScalar(46)).add(new THREE.Vector3(0, 4, 0));
 
       return {
         ...base,
@@ -129,7 +129,7 @@ export class SpatialTransitionManager {
       const indoorWorldTarget = this._airportManager.group.localToWorld(indoorLocalTarget.clone());
       const airportNormal = indoorWorldTarget.clone().normalize();
 
-      const camPos = indoorWorldTarget.clone().add(airportNormal.multiplyScalar(10)).add(new THREE.Vector3(0, 2, 0));
+      const camPos = indoorWorldTarget.clone().add(airportNormal.multiplyScalar(46)).add(new THREE.Vector3(0, 4, 0));
 
       return {
         ...base,
